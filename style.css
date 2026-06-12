@@ -1,0 +1,329 @@
+:root {
+    --color-bg-deep: #080a18;
+    --color-bg-gradient-end: #0e1028;
+    --color-bg-card: #161a3c;
+    --color-bg-cell: #161a3a;
+    --color-bg-hover: #1e244e;
+    
+    --color-x: #00c8ff;
+    --color-o: #ff3c78;
+    --color-draw: #a0a0ff;
+    --color-grid-line: #32376e;
+    --color-dim-text: #646eb4;
+    --color-border: #32376e;
+    
+    --font-primary: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+body {
+    font-family: var(--font-primary);
+    background: linear-gradient(180deg, var(--color-bg-deep) 0%, var(--color-bg-gradient-end) 100%);
+    color: #ffffff;
+    height: 100vh;
+    height: -webkit-fill-available; /* Fixed height for mobile Safari */
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#app-root {
+    width: 100%;
+    max-width: 520px;
+    height: 100%;
+    max-height: 800px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom) 0;
+}
+
+/* --- Title Panel --- */
+.title-panel {
+    background: linear-gradient(90deg, #14183c 0%, #0a0e28 100%);
+    border-bottom: 1px solid rgba(50, 60, 130, 0.7);
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.title-text h1 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+.title-text .subtitle {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--color-dim-text);
+    display: block;
+    margin-top: 3px;
+}
+
+.icon-btn {
+    background: transparent;
+    border: none;
+    font-size: 1.4rem;
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.2s;
+}
+
+.icon-btn:active {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* --- Game Container --- */
+.game-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    padding: 16px 20px;
+    gap: 12px;
+}
+
+/* --- Score Panel --- */
+.score-panel {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.score-card {
+    background: linear-gradient(180deg, #161a38 0%, #10142c 100%);
+    border: 1px solid rgba(50, 55, 110, 0.6);
+    border-radius: 14px;
+    padding: 10px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    position: relative;
+    box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.score-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    border-top-left-radius: 14px;
+    border-top-right-radius: 14px;
+}
+
+.card-x::before { background-color: var(--color-x); }
+.card-draw::before { background-color: var(--color-draw); }
+.card-o::before { background-color: var(--color-o); }
+
+.score-card .player-name {
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.card-x .player-name { color: var(--color-x); }
+.card-draw .player-name { color: var(--color-draw); }
+.card-o .player-name { color: var(--color-o); }
+
+.score-value {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #ffffff;
+    transition: transform 0.15s ease-out;
+}
+
+.score-pop {
+    transform: scale(1.3);
+}
+
+/* --- Canvas Wrapper --- */
+.canvas-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+}
+
+#game-canvas {
+    width: 100%;
+    max-width: 400px;
+    max-height: 400px;
+    border-radius: 28px;
+    display: block;
+    touch-action: none; /* Prevents browser gesture zoom/pan */
+}
+
+/* --- Status Panel --- */
+.status-panel {
+    background-color: #141834;
+    border: 1px solid rgba(50, 55, 110, 0.5);
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+#status-text {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #b4c8ff;
+    letter-spacing: 0.5px;
+}
+
+/* --- Control Panel --- */
+.control-panel {
+    background-color: rgba(14, 16, 38, 0.85);
+    border-top: 1px solid rgba(40, 48, 100, 0.5);
+    padding: 16px 20px 20px 20px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+/* --- Buttons --- */
+.control-btn {
+    font-family: var(--font-primary);
+    font-size: 0.72rem;
+    font-weight: 800;
+    height: 46px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(180deg, #191c3e 0%, #121430 100%);
+    color: #b4befc;
+    box-shadow: 2px 3px 6px rgba(0, 0, 0, 0.4);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.2s ease;
+}
+
+.control-btn::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: transparent;
+    transition: background-color 0.15s;
+}
+
+.control-btn:active::after {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Neon Borders */
+.btn-green {
+    border: 1.5px solid rgba(0, 200, 100, 0.4);
+}
+.btn-green:active {
+    border-color: rgba(0, 200, 100, 0.9);
+    background: rgba(0, 200, 100, 0.12);
+    color: #ffffff;
+    box-shadow: 0 0 8px rgba(0, 200, 100, 0.4);
+}
+
+.btn-blue {
+    border: 1.5px solid rgba(80, 120, 255, 0.4);
+}
+.btn-blue:active {
+    border-color: rgba(80, 120, 255, 0.9);
+    background: rgba(80, 120, 255, 0.12);
+    color: #ffffff;
+    box-shadow: 0 0 8px rgba(80, 120, 255, 0.4);
+}
+
+.btn-red {
+    border: 1.5px solid rgba(255, 70, 70, 0.4);
+}
+.btn-red:active {
+    border-color: rgba(255, 70, 70, 0.9);
+    background: rgba(255, 70, 70, 0.12);
+    color: #ffffff;
+    box-shadow: 0 0 8px rgba(255, 70, 70, 0.4);
+}
+
+/* --- Modals --- */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+}
+
+.modal-content {
+    background: linear-gradient(180deg, #161a3c 0%, #101430 100%);
+    border: 1.5px solid #3c468c;
+    border-radius: 22px;
+    padding: 28px;
+    width: 100%;
+    max-width: 340px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    animation: modalSlideUp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.modal-content h2 {
+    font-size: 1.4rem;
+    font-weight: 800;
+}
+
+.modal-content p {
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: #d2d8ff;
+}
+
+.result-text {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.4;
+}
+
+/* Animation */
+@keyframes modalSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}

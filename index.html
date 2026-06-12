@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>⚡ TIC TAC TOE ⚡</title>
+    
+    <!-- PWA Web App Meta Tags -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="TicTacToe">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <div id="app-root">
+        <!-- Title Panel -->
+        <header class="title-panel">
+            <div class="title-text">
+                <h1>⚡ TIC TAC TOE ⚡</h1>
+                <span class="subtitle">TWO PLAYER EDITION</span>
+            </div>
+            <button id="sound-btn" class="icon-btn" aria-label="Toggle Sound" title="Toggle Sound">🔊</button>
+        </header>
+
+        <!-- Center Column -->
+        <main class="game-container">
+            <!-- Score Board -->
+            <section class="score-panel" aria-label="Scoreboard">
+                <div class="score-card card-x">
+                    <span class="player-name">X</span>
+                    <span id="score-x" class="score-value">0</span>
+                </div>
+                <div class="score-card card-draw">
+                    <span class="player-name">DRAW</span>
+                    <span id="score-draw" class="score-value">0</span>
+                </div>
+                <div class="score-card card-o">
+                    <span class="player-name">O</span>
+                    <span id="score-o" class="score-value">0</span>
+                </div>
+            </section>
+
+            <!-- Game Board Canvas Wrapper -->
+            <div class="canvas-wrapper">
+                <canvas id="game-canvas" width="400" height="400"></canvas>
+            </div>
+
+            <!-- Status Bar -->
+            <div class="status-panel">
+                <span id="status-text">Player X's Turn</span>
+            </div>
+        </main>
+
+        <!-- Control Buttons -->
+        <footer class="control-panel">
+            <button id="new-game-btn" class="control-btn btn-green">▶  NEW GAME</button>
+            <button id="reset-scores-btn" class="control-btn btn-blue">↺  RESET</button>
+            <button id="info-btn" class="control-btn btn-red">ℹ  ABOUT</button>
+        </footer>
+    </div>
+
+    <!-- Custom Modals -->
+    <div id="result-modal" class="modal">
+        <div class="modal-content">
+            <div id="result-message" class="result-text">Player X Wins!</div>
+            <button id="play-again-btn" class="control-btn btn-green">▶  PLAY AGAIN</button>
+        </div>
+    </div>
+
+    <div id="about-modal" class="modal">
+        <div class="modal-content">
+            <h2>⚡ TIC TAC TOE ⚡</h2>
+            <p>A mobile-optimized, premium dark-themed Tic Tac Toe game with custom audio synthesis and particle effects.</p>
+            <p style="font-size: 0.9rem; color: var(--color-dim-text); margin-top: 10px;">Created as a fully responsive Web App.</p>
+            <button id="about-close-btn" class="control-btn btn-blue">CLOSE</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="sound.js"></script>
+    <script src="game.js"></script>
+    <script>
+        // Register Service Worker for offline play
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then(reg => console.log('Service Worker registered', reg))
+                    .catch(err => console.error('Service Worker registration failed', err));
+            });
+        }
+    </script>
+</body>
+</html>
